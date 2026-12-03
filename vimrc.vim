@@ -123,6 +123,17 @@ catch
   colorscheme desert
 endtry
 
+" Highlight trailing whitespace in bright yellow. The ColorScheme autocmd re-applies the colour after any
+" :colorscheme, which would otherwise clear it.
+highlight ExtraWhitespace ctermbg=226 guibg=#ffff00
+autocmd ColorScheme * highlight ExtraWhitespace ctermbg=226 guibg=#ffff00
+match ExtraWhitespace /\s\+$/
+autocmd BufWinEnter * match ExtraWhitespace /\s\+$/
+" While typing, do not flag the whitespace just before the cursor
+autocmd InsertEnter * match ExtraWhitespace /\s\+\%#\@<!$/
+autocmd InsertLeave * match ExtraWhitespace /\s\+$/
+autocmd BufWinLeave * call clearmatches()
+
 " Set utf8 as standard encoding and en_US as the standard language
 set encoding=utf-8
 set fileencodings=utf-8,latin1
