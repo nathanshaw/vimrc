@@ -288,6 +288,9 @@ endfunc
 autocmd BufWrite *.py :call DeleteTrailingWS()
 autocmd BufWrite *.yaml :call DeleteTrailingWS()
 autocmd BufWrite *.coffee :call DeleteTrailingWS()
+" Same for the DrACO flight software sources only, not the vendored toolchain code
+autocmd BufWrite */DracoFlightSoftware/src/*.c :call DeleteTrailingWS()
+autocmd BufWrite */DracoFlightSoftware/src/*.h :call DeleteTrailingWS()
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => Ack searching and cope displaying
